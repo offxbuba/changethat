@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos de nous - Dalal Sénégal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    /* ===== VARIABLES CSS - APPROCHE MOBILE-FIRST ===== */
+    :root {
+        /* Couleurs principales */
+        --primary: #065f45;
+        --primary-light: #0a7a5c;
+        --primary-dark: #054535;
+        --primary-transparent: rgba(6, 95, 69, 0.1);
+        
+        /* Couleurs secondaires */
+        --secondary: #E6C200;
+        --secondary-light: #FFD700;
+        --secondary-dark: #B39700;
+        --secondary-transparent: rgba(230, 194, 0, 0.1);
+        
+        /* Couleurs neutres */
+        --dark: #1A3C27;
+        --dark-light: #2D4A39;
+        --light: #F5F9F7;
+        --gray-light: #E8EFEB;
+        --gray: #6B7280;
+        --gray-dark: #4B5563;
+        --white: #FFFFFF;
+        
+        /* Variables fonctionnelles */
+        --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        --shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.12);
+        --shadow-light: 0 2px 6px rgba(0, 0, 0, 0.05);
+        --radius: 8px;
+        --radius-sm: 4px;
+        --radius-lg: 12px;
+        --transition: all 0.3s ease;
+        --transition-fast: all 0.2s ease;
+        
+        /* Espacement mobile */
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 1.5rem;
+        --space-xl: 2rem;
+        --space-xxl: 3rem;
+        
+        /* Typographie mobile */
+        --font-size-xs: 0.75rem;
+        --font-size-sm: 0.875rem;
+        --font-size-base: 1rem;
+        --font-size-lg: 1.125rem;
+        --font-size-xl: 1.25rem;
+        --font-size-2xl: 1.5rem;
+        --font-size-3xl: 1.75rem;
+        --font-size-4xl: 2rem;
+        --font-size-5xl: 2.5rem;
+        --font-size-6xl: 3rem;
+    }
+
+    /* ===== RESET MOBILE OPTIMISÉ ===== */
+    *, *::before, *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+    }
+
+    body {
+        font-family: 'Roboto', sans-serif;
+        line-height: 1.5;
+        color: var(--gray-dark);
+        background-color: var(--light);
+        overflow-x: hidden;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ===== TYPOGRAPHIE MOBILE ===== */
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--dark);
+        margin-bottom: var(--space-md);
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    h1 {
+        font-size: var(--font-size-5xl);
+        font-weight: 700;
+    }
+
+    h2 {
+        font-size: var(--font-size-4xl);
+        position: relative;
+        margin-bottom: var(--space-xl);
+        text-align: center;
+    }
+
+    h2::after {
+        content: '';
+        position: absolute;
+        bottom: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background-color: var(--secondary);
+        border-radius: 2px;
+    }
+
+    h3 {
+        font-size: var(--font-size-3xl);
+        margin-bottom: var(--space-sm);
+    }
+
+    h4 {
+        font-size: var(--font-size-2xl);
+        margin-bottom: var(--space-sm);
+    }
+
+    p {
+        margin-bottom: var(--space-md);
+        color: var(--gray);
+        line-height: 1.6;
+        font-size: var(--font-size-base);
+    }
+
+    /* ===== LAYOUT MOBILE ===== */
+    .container {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 0 var(--space-md);
+    }
+
+    section {
+        padding: var(--space-xl) 0;
+        position: relative;
+    }
+
+    .section-header {
+        text-align: center;
+        margin-bottom: var(--space-lg);
+    }
+
+    .section-header p {
+        max-width: 100%;
+        margin: 0 auto var(--space-md);
+        font-size: var(--font-size-lg);
+    }
+
+    /* ===== BOUTONS MOBILE ===== */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 14px 24px;
+        border-radius: var(--radius);
+        font-weight: 600;
+        font-family: 'Poppins', sans-serif;
+        font-size: var(--font-size-base);
+        text-align: center;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: var(--transition-fast);
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+
+    .btn:active {
+        transform: scale(0.98);
+    }
+
+    .btn-primary {
+        background-color: #E6C200;
+        color: #065f45;
+        box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background-color: var(--primary-light);
+    }
+
+    .btn-secondary {
+        background-color:  #065f45;
+        color: #E6C200;
+        border: 2px solid var(--primary);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus {
+        background-color: var(--primary);
+        color: var(--white);
+    }
+
+    .btn-accent {
+        background-color: var(--secondary);
+        color: var(--dark);
+        box-shadow: var(--shadow);
+    }
+
+    .btn-accent:hover,
+    .btn-accent:focus {
+        background-color: var(--secondary-light);
+    }
+
+    /* ===== HEADER MOBILE ===== */
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        box-shadow: var(--shadow-light);
+        z-index: 1000;
+        transition: var(--transition);
+        padding: var(--space-sm) 0;
+    }
+
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        z-index: 1001;
+    }
+
+    .logo-icon {
+        font-size: 1.5rem;
+        color: var(--primary);
+        margin-right: var(--space-xs);
+    }
+
+    .logo-text {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: 1.25rem;
+        color: var(--dark);
+    }
+
+    .logo-text span {
+        color: var(--primary);
+    }
+
+    /* Menu Mobile */
+    .mobile-menu-btn {
+        display: block;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--primary);
+        cursor: pointer;
+        padding: var(--space-xs);
+        z-index: 1001;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 85%;
+        max-width: 320px;
+        height: 100vh;
+        background-color: var(--white);
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+        padding: 80px var(--space-md) var(--space-md);
+        transition: var(--transition);
+        z-index: 1000;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .nav-links li {
+        width: 100%;
+        border-bottom: 1px solid var(--gray-light);
+    }
+
+    .nav-links li:last-child {
+        border-bottom: none;
+        margin-top: var(--space-md);
+    }
+
+    .nav-links a {
+        display: block;
+        padding: var(--space-md);
+        color: var(--dark);
+        font-weight: 500;
+        text-decoration: none;
+        transition: var(--transition-fast);
+        font-size: var(--font-size-lg);
+    }
+
+    .nav-links a:hover {
+        color: var(--primary);
+        background-color: var(--primary-transparent);
+    }
+
+    /* Overlay pour menu mobile */
+    .nav-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+    }
+
+    .nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* ===== HERO MOBILE ===== */
+    .hero {
+        background-color: var(--primary);
+        color: var(--white);
+        padding: 120px 0 60px;
+        text-align: center;
+        margin-top: 60px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero h1 {
+        color: #E6C200;
+        font-size: var(--font-size-4xl);
+        margin-bottom: var(--space-md);
+        line-height: 1.1;
+    }
+
+    .hero .slogan {
+        font-size: var(--font-size-xl);
+        font-weight: 300;
+        margin-bottom: var(--space-lg);
+        color: rgba(255, 255, 255, 0.95);
+        line-height: 1.3;
+    }
+
+    .hero p {
+        font-size: var(--font-size-base);
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: var(--space-xl);
+        line-height: 1.6;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+       
+    }
+
+    /* ===== SECTIONS MOBILE ===== */
+    /* À propos */
+    .about-content {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+    }
+
+    .about-image {
+        width: 100%;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        margin-bottom: var(--space-md);
+    }
+
+    .about-image img {
+        width: 100%;
+        height: 350px;
+        display: block;
+    }
+
+    /* Mission & Vision */
+    .mission-vision-grid {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+    }
+
+    .mission-card,
+    .vision-card {
+        background-color: var(--white);
+        padding: var(--space-lg);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        border-left: 4px solid var(--secondary);
+    }
+
+    .mission-card i,
+    .vision-card i {
+        font-size: 2rem;
+        color: var(--primary);
+        margin-bottom: var(--space-md);
+        display: block;
+    }
+
+    /* Digitalisation */
+    .digitalization-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+
+    .digitalization-item {
+        background-color: var(--white);
+        padding: var(--space-lg);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        text-align: center;
+        transition: var(--transition-fast);
+    }
+
+    .digitalization-item:active {
+        transform: translateY(-2px);
+    }
+
+    .digitalization-item i {
+        font-size: 2rem;
+        color: var(--primary);
+        margin-bottom: var(--space-md);
+        display: block;
+    }
+
+    /* Pourquoi nous choisir */
+    .why-us-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+
+    .why-us-item {
+        background-color: var(--white);
+        padding: var(--space-lg);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        border-left: 4px solid var(--secondary);
+    }
+
+    .why-us-item h3 {
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+        font-size: var(--font-size-lg);
+    }
+
+    .why-us-item i {
+        color: var(--secondary);
+        font-size: 1.25rem;
+        min-width: 24px;
+    }
+
+    /* Équipe */
+    .team-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+
+    .team-member {
+        background-color: var(--white);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+
+    .team-member-img-container {
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+    }
+
+    .team-member-img {
+        width: 100%;
+        height: 60%;
+        object-fit: cover;
+        transition: var(--transition);
+    }
+
+    .team-member-info {
+        padding: var(--space-lg);
+        text-align: center;
+    }
+
+    .team-member-role {
+        color: var(--primary);
+        font-weight: 500;
+        margin-bottom: var(--space-sm);
+        font-size: var(--font-size-sm);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Engagements */
+    .commitments-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+
+    .commitment-item {
+        background-color: var(--white);
+        padding: var(--space-lg);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        text-align: center;
+    }
+
+    .commitment-item i {
+        font-size: 2rem;
+        color: var(--primary);
+        margin-bottom: var(--space-md);
+        display: block;
+    }
+
+    /* CTA */
+    .cta-section {
+        background-color: var(--primary);
+        color: var(--white);
+        text-align: center;
+        padding: var(--space-xl) 0;
+    }
+
+    .cta-section h2 {
+        color: var(--white);
+    }
+
+    .cta-section h2::after {
+        background-color: var(--secondary);
+    }
+
+    .cta-section p {
+        color: rgba(255, 255, 255, 0.95);
+        margin-bottom: var(--space-xl);
+        font-size: var(--font-size-lg);
+    }
+
+    .cta-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    /* ===== FOOTER MOBILE ===== */
+    footer {
+        background-color: var(--primary);
+        color: var(--white);
+        padding: var(--space-xl) 0 var(--space-lg);
+    }
+
+    .footer-content {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xl);
+    }
+
+    .footer-about,
+    .footer-links,
+    .footer-contact {
+        width: 100%;
+    }
+
+    .footer-logo {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+        font-size: 1.5rem;
+        color: var(--white);
+        margin-bottom: var(--space-sm);
+        display: flex;
+        align-items: center;
+        gap: var(--space-xs);
+    }
+
+    .footer-logo i {
+        color: var(--secondary);
+    }
+
+    .footer-logo span {
+        color: var(--secondary);
+    }
+
+    .footer-links h3,
+    .footer-contact h3 {
+        font-size: var(--font-size-lg);
+        margin-bottom: var(--space-md);
+        color: var(--white);
+        position: relative;
+        padding-bottom: var(--space-xs);
+    }
+
+    .footer-links h3::after,
+    .footer-contact h3::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        height: 2px;
+        background-color: var(--secondary);
+    }
+
+    .footer-links ul {
+        list-style: none;
+    }
+
+    .footer-links li {
+        margin-bottom: var(--space-sm);
+    }
+
+    .footer-links a {
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        font-size: var(--font-size-base);
+        transition: var(--transition-fast);
+        display: inline-block;
+        padding: 2px 0;
+    }
+
+    .footer-links a:active {
+        color: var(--secondary);
+        transform: translateX(3px);
+    }
+
+    .footer-contact p {
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: var(--space-sm);
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-xs);
+        font-size: var(--font-size-base);
+    }
+
+    .footer-contact i {
+        color: var(--secondary);
+        font-size: 1rem;
+        margin-top: 2px;
+        min-width: 20px;
+    }
+
+    .copyright {
+        text-align: center;
+        padding-top: var(--space-lg);
+        margin-top: var(--space-lg);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.8);
+        font-size: var(--font-size-sm);
+    }
+
+    .copyright a {
+        color: var(--secondary);
+        text-decoration: underline;
+    }
+
+    /* ===== UTILITAIRES MOBILE ===== */
+    /* Masquer éléments sur mobile */
+    .desktop-only {
+        display: none !important;
+    }
+
+    .mobile-only {
+        display: block !important;
+    }
+
+    /* Padding utilities */
+    .p-0 { padding: 0 !important; }
+    .p-sm { padding: var(--space-sm) !important; }
+    .p-md { padding: var(--space-md) !important; }
+    .p-lg { padding: var(--space-lg) !important; }
+
+    /* Margin utilities */
+    .m-0 { margin: 0 !important; }
+    .mt-sm { margin-top: var(--space-sm) !important; }
+    .mt-md { margin-top: var(--space-md) !important; }
+    .mt-lg { margin-top: var(--space-lg) !important; }
+    .mb-sm { margin-bottom: var(--space-sm) !important; }
+    .mb-md { margin-bottom: var(--space-md) !important; }
+    .mb-lg { margin-bottom: var(--space-lg) !important; }
+
+    /* Text utilities */
+    .text-center { text-align: center !important; }
+    .text-left { text-align: left !important; }
+    .text-right { text-align: right !important; }
+
+    /* Display utilities */
+    .d-block { display: block !important; }
+    .d-inline-block { display: inline-block !important; }
+    .d-flex { display: flex !important; }
+    .d-none { display: none !important; }
+
+    /* Flex utilities */
+    .flex-column { flex-direction: column !important; }
+    .align-center { align-items: center !important; }
+    .justify-center { justify-content: center !important; }
+    .justify-between { justify-content: space-between !important; }
+
+    /* Width utilities */
+    .w-100 { width: 100% !important; }
+    .w-auto { width: auto !important; }
+
+    /* ===== MEDIA QUERIES - TABLETTE ===== */
+    @media (min-width: 768px) {
+        :root {
+            --space-md: 1.25rem;
+            --space-lg: 1.75rem;
+            --space-xl: 2.5rem;
+            --space-xxl: 3.5rem;
+            
+            --font-size-4xl: 2.25rem;
+            --font-size-5xl: 3rem;
+        }
+
+        .container {
+            padding: 0 var(--space-lg);
+        }
+
+        section {
+            padding: var(--space-xxl) 0;
+        }
+
+        h1 {
+            font-size: var(--font-size-5xl);
+        }
+
+        h2 {
+            font-size: var(--font-size-4xl);
+        }
+
+        /* Boutons tablette */
+        .btn {
+            width: auto;
+            min-width: 200px;
+        }
+
+        /* Navigation tablette */
+        .nav-links {
+            width: 70%;
+            max-width: 400px;
+            padding: 100px var(--space-lg) var(--space-lg);
+        }
+
+        /* Hero tablette */
+        .hero {
+            padding: 140px 0 80px;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: var(--font-size-5xl);
+        }
+
+        .hero .slogan {
+            font-size: var(--font-size-2xl);
+        }
+
+        .hero p {
+            font-size: var(--font-size-lg);
+        }
+
+        .hero-buttons {
+            flex-direction: row;
+            max-width: 500px;
+        }
+
+        /* Sections tablette */
+        .about-content {
+            flex-direction: row;
+            align-items: center;
+            gap: var(--space-xl);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        /* Grilles tablette */
+        .digitalization-grid,
+        .why-us-grid,
+        .commitments-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .team-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* Footer tablette */
+        .footer-content {
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        .footer-about {
+            width: 100%;
+        }
+
+        .footer-links,
+        .footer-contact {
+            width: calc(50% - var(--space-lg));
+        }
+    }
+
+    /* ===== MEDIA QUERIES - DESKTOP (992px) ===== */
+    @media (min-width: 992px) {
+        :root {
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+            --space-xxl: 4rem;
+            
+            --font-size-4xl: 2.5rem;
+            --font-size-5xl: 3.5rem;
+            --font-size-6xl: 4rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            padding: 0 var(--space-xl);
+        }
+
+        /* Navigation desktop - Changement à 992px */
+        .mobile-menu-btn {
+            display: none;
+        }
+
+        .nav-links {
+            position: static;
+            width: auto;
+            height: auto;
+            background: transparent;
+            box-shadow: none;
+            padding: 0;
+            overflow: visible;
+        }
+
+        .nav-links ul {
+            flex-direction: row;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .nav-links li {
+            width: auto;
+            border-bottom: none;
+        }
+
+        .nav-links li:last-child {
+            margin-top: 0;
+        }
+
+        .nav-links a {
+            padding: var(--space-xs) 0;
+            font-size: var(--font-size-base);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        /* Hero desktop */
+        .hero {
+            padding: 160px 0 100px;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: var(--font-size-6xl);
+        }
+
+        .hero .slogan {
+            font-size: var(--font-size-3xl);
+        }
+
+        .hero p {
+            font-size: var(--font-size-xl);
+        }
+
+        /* Grilles desktop */
+        .mission-vision-grid {
+            flex-direction: row;
+        }
+
+        .mission-card,
+        .vision-card {
+            flex: 1;
+        }
+
+        .digitalization-grid,
+        .commitments-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .why-us-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .team-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* Footer desktop */
+        .footer-content {
+            flex-wrap: nowrap;
+        }
+
+        .footer-about,
+        .footer-links,
+        .footer-contact {
+            width: auto;
+            flex: 1;
+        }
+
+        /* Utilitaires desktop */
+        .desktop-only {
+            display: block !important;
+        }
+
+        .mobile-only {
+            display: none !important;
+        }
+    }
+
+    /* ===== OPTIMISATIONS SPÉCIALES MOBILE ===== */
+    /* Orientation paysage */
+    @media (max-height: 500px) and (orientation: landscape) {
+        .hero {
+            padding: 100px 0 50px;
+            min-height: auto;
+        }
+
+        .hero h1 {
+            font-size: var(--font-size-3xl);
+        }
+
+        .hero .slogan {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--space-md);
+        }
+
+        .hero p {
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--space-lg);
+        }
+
+        .nav-links {
+            padding-top: 60px;
+            padding-bottom: var(--space-md);
+        }
+    }
+
+    /* Petits mobiles (iPhone SE, etc.) */
+    @media (max-width: 375px) {
+        :root {
+            --font-size-4xl: 1.75rem;
+            --font-size-5xl: 2rem;
+        }
+
+        .hero h1 {
+            font-size: var(--font-size-4xl);
+        }
+
+        .hero .slogan {
+            font-size: var(--font-size-lg);
+        }
+
+        .mission-card,
+        .vision-card,
+        .digitalization-item,
+        .why-us-item,
+        .commitment-item {
+            padding: var(--space-md);
+        }
+    }
+
+    /* Mode sombre sur mobile */
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --light: #1a1a1a;
+            --dark: #ffffff;
+            --white: #2d2d2d;
+            --gray: #b0b0b0;
+            --gray-light: #3d3d3d;
+            --dark-light: #f0f0f0;
+        }
+
+        body {
+            color: var(--gray);
+        }
+
+        .mission-card,
+        .vision-card,
+        .digitalization-item,
+        .why-us-item,
+        .team-member,
+        .commitment-item {
+            background-color: var(--white);
+            border-color: var(--gray-light);
+        }
+
+        header,
+        .nav-links {
+            background-color: var(--white);
+        }
+
+        .logo-text,
+        .nav-links a {
+            color: var(--dark);
+        }
+    }
+
+    /* Réduction des animations pour l'accessibilité */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+    /* ===== ANIMATIONS MOBILE OPTIMISÉES ===== */
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+        }
+        to {
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .slide-in-right {
+        animation: slideInRight 0.3s ease-out;
+    }
+
+    .fade-in-up {
+        animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* Délais pour animations en cascade */
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+</style>
+
+</head>
+<body>
+    <!-- Header & Navigation -->
+
+
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <div class="logo-text">Dalal<span>SN</span></div>
+                </a>
+                
+            
+                
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Dalal Senegal</h1>
+            <div class="slogan">Simplifier, connecter, voyager</div>
+            <p>Dalal Sénégal est la première plateforme entièrement dédiée à la digitalisation des services touristiques au Sénégal. Nous créons des ponts digitaux entre voyageurs et prestataires locaux pour une expérience touristique fluide, moderne et authentique.</p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn btn-primary">Découvrir notre histoire</a>
+                <a href="index.html" class="btn btn-secondary">Découvrir la plateforme</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Qui sommes-nous -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>Notre histoire</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Qui sommes-nous ?</h3>
+                    <p>Dalal Sénégal est né d'un constat simple : le secteur touristique sénégalais, bien que riche en potentiel, manquait d'outils digitaux unifiés. Fondée en 2025, notre plateforme centralise tous les services touristiques sur une interface unique, accessible et intuitive.</p>
+                    <p>Notre nom "Dalal", qui signifie "connecter" en wolof, reflète parfaitement notre mission : connecter les voyageurs aux trésors touristiques du Sénégal par la technologie.</p>
+                    <p>Nous croyons en un tourisme digital qui valorise les acteurs locaux, simplifie les démarches pour les voyageurs et contribue au développement économique du Sénégal.</p>
+                </div>
+                <div class="about-image">
+                    <img src="TOURISME.jpeg" alt="Paysage sénégalais">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Mission & Vision -->
+    <section id="mission" class="mission-vision">
+        <div class="container">
+            <div class="mission-vision-grid">
+                <div class="mission-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Notre mission</h3>
+                    <p>Nous nous engageons à <strong>simplifier</strong> l'accès aux services touristiques, <strong>connecter</strong> les voyageurs avec les acteurs locaux de confiance, et <strong>valoriser</strong> le patrimoine sénégalais. Nous travaillons chaque jour à moderniser l'écosystème touristique tout en préservant l'authenticité des expériences.</p>
+                    <p>Notre objectif est de créer une plateforme où chaque voyageur peut organiser son séjour intégralement, en quelques clics, tout en ayant la garantie de services de qualité et de partenaires vérifiés.</p>
+                </div>
+                
+                <div class="vision-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Notre vision</h3>
+                    <p>Devenir la référence digitale incontournable du tourisme au Sénégal d'ici 2028. Nous aspirons à contribuer significativement à l'économie locale tout en positionnant le Sénégal comme une destination touristique innovante et technologiquement avancée en Afrique de l'Ouest.</p>
+                    <p>Nous envisageons un écosystème touristique sénégalais entièrement digitalisé, où chaque acteur peut prospérer grâce à notre plateforme, et chaque voyageur peut vivre une expérience unique et mémorable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Ce que nous digitalisons -->
+    <section class="digitalization">
+        <div class="container">
+            <div class="section-header">
+                <h2>Notre champ d'action</h2>
+            </div>
+            <div class="digitalization-grid">
+                <div class="digitalization-item">
+                    <i class="fas fa-hotel"></i>
+                    <h3>Hébergements</h3>
+                    <p>Réservation en ligne d'hôtels, maisons d'hôtes, lodges et écolodges à travers tout le Sénégal.</p>
+                </div>
+                
+                <div class="digitalization-item">
+                    <i class="fas fa-car"></i>
+                    <h3>Location de véhicules</h3>
+                    <p>Voitures, 4x4, minibus avec ou sans chauffeur pour explorer le Sénégal en toute liberté.</p>
+                </div>
+                
+                <div class="digitalization-item">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Excursions & expériences</h3>
+                    <p>Circuits culturels, visites guidées, activités nature et aventures authentiques.</p>
+                </div>
+                
+                <div class="digitalization-item">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Partenaires touristiques</h3>
+                    <p>Restaurants, guides certifiés, agences locales et prestataires de services vérifiés.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Pourquoi nous choisir -->
+    <section class="why-us">
+        <div class="container">
+            <div class="section-header">
+                <h2>Notre valeur ajoutée</h2>
+            </div>
+            <div class="why-us-grid">
+                <div class="why-us-item">
+                    <h3><i class="fas fa-layer-group"></i> Centralisation unique</h3>
+                    <p>Tous les services touristiques sur une seule plateforme intuitive et facile d'utilisation.</p>
+                </div>
+                
+                <div class="why-us-item">
+                    <h3><i class="fas fa-shield-alt"></i> Confiance garantie</h3>
+                    <p>Tous nos partenaires sont vérifiés, certifiés et évalués par nos soins pour votre sécurité.</p>
+                </div>
+                
+                <div class="why-us-item">
+                    <h3><i class="fas fa-credit-card"></i> Paiements sécurisés</h3>
+                    <p>Solutions de paiement adaptées aux voyageurs internationaux avec transactions cryptées.</p>
+                </div>
+                
+                <div class="why-us-item">
+                    <h3><i class="fas fa-language"></i> Support multilingue</h3>
+                    <p>Assistance en français, anglais et wolof pour accompagner tous les voyageurs.</p>
+                </div>
+                
+                <div class="why-us-item">
+                    <h3><i class="fas fa-map"></i> Expertise locale</h3>
+                    <p>Connaissance approfondie du terrain sénégalais et de ses spécificités touristiques.</p>
+                </div>
+                
+                <div class="why-us-item">
+                    <h3><i class="fas fa-heart"></i> Engagement local</h3>
+                    <p>Priorité aux acteurs locaux et à l'économie circulaire pour un tourisme responsable.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Équipe -->
+    <section id="team" class="team">
+        <div class="container">
+            <div class="section-header">
+                <h2>L'équipe derrière Dalal Sénégal</h2>
+            </div>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 50px;">Nous sommes une équipe de 4 passionnés, réunis par une vision commune : moderniser le tourisme sénégalais tout en préservant son âme authentique. Chacun apporte son expertise technique, touristique et culturelle pour créer une plateforme unique.</p>
+            
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="WhatsApp Image 2025-12-15 à 00.15.33_367bd973.jpg" alt="Aïda Diop" class="team-member-img">
+                    <div class="team-member-info">
+                        <h3>Boubacar Diallo</h3>
+                        <div class="team-member-role">CEO & Fondateur</div>
+                        <p>Entrepreuneur  et expert en informatique ; Fondateur de BEFIT  .</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="WhatsApp Image 2025-12-15 à 00.29.53_8ff148e0.jpg" alt="Mamadou Kane" class="team-member-img">
+                    <div class="team-member-info">
+                        <h3>Ibrahima Fadiaba</h3>
+                        <div class="team-member-role">Directeur technique & Co-Fondateur </div>
+                        <p>Spécialiste des plateformes digitales et des solutions technologiques innovantes.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <img src="télécharger (2).jpeg" alt="Sophie Ndiaye" class="team-member-img">
+                    <div class="team-member-info">
+                        <h3>Sophie Ndiaye</h3>
+                        <div class="team-member-role">Responsable Partenariats</div>
+                        <p>Relation avec les acteurs locaux et développement du réseau de partenaires.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                   <img src="JAI PAS IMAGE" alt="Jacques Fall" class="team-member-img">
+                    <div class="team-member-info">
+                        <h3>Mouhamed B. Sall</h3>
+                        <div class="team-member-role">Responsable Marketing</div>
+                        <p>Promotion du tourisme sénégalais et stratégie de communication digitale.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Engagements -->
+    <section class="commitments">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nos engagements</h2>
+            </div>
+            <div class="commitments-grid">
+                <div class="commitment-item">
+                    <i class="fas fa-star"></i>
+                    <h3>Qualité</h3>
+                    <p>Sélection rigoureuse de chaque partenaire et service proposé sur notre plateforme.</p>
+                </div>
+                
+                <div class="commitment-item">
+                    <i class="fas fa-eye"></i>
+                    <h3>Transparence</h3>
+                    <p>Prix clairs, avis authentiques, informations vérifiées et sans frais cachés.</p>
+                </div>
+                
+                <div class="commitment-item">
+                    <i class="fas fa-balance-scale"></i>
+                    <h3>Équité</h3>
+                    <p>Répartition équitable des revenus avec nos partenaires locaux pour un tourisme durable.</p>
+                </div>
+                
+                <div class="commitment-item">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Innovation</h3>
+                    <p>Amélioration continue de notre plateforme pour toujours mieux servir nos utilisateurs.</p>
+                </div>
+                
+                
+    </section>
+
+    <!-- Section CTA -->
+    <section id="cta" class="cta-section">
+        <div class="container">
+            <h2>Rejoignez l'aventure Dalal Sénégal</h2>
+            <p>Que vous soyez voyageur à la recherche d'une expérience authentique au Sénégal, ou acteur du tourisme souhaitant digitaliser vos services, Dalal Sénégal est la plateforme qu'il vous faut.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-secondary">Découvrir la plateforme</a>
+                <a href="pro/parrtenaire.html" class="btn btn-primary">Devenir partenaire</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Dalal<span>Sénégal</span></div>
+                    <p>Plateforme digitale de référence pour la digitalisation des services touristiques au Sénégal.</p>
+                    <p style="margin-top: 20px;"><strong>Slogan :</strong> Simplifier, connecter, voyager</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h3>Liens rapides</h3>
+                    <ul>
+                        <li><a href="#about">Qui sommes-nous</a></li>
+                        <li><a href="#mission">Notre mission</a></li>
+                        <li><a href="#team">Notre équipe</a></li>
+                        <li><a href="#cta">Devenir partenaire</a></li>
+                        <li><a href="#">Mentions légales</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h3>Contact</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</p>
+                    <p><i class="fas fa-phone"></i> +221 78 570 29 16</p>
+                    <p><i class="fas fa-envelope"></i> contact@dalalsenegal.sn</p>
+                    <p><i class="fas fa-clock"></i> Lundi - Vendredi : 9h - 18h</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Dalal Sénégal. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Fermer le menu mobile en cliquant sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+        
+        // Animation au défilement
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)';
+            }
+        });
+   
+    document.addEventListener('DOMContentLoaded', function() {
+        // Menu mobile
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        const navOverlay = document.querySelector('.nav-overlay');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                if (navOverlay) navOverlay.classList.toggle('active');
+                
+                // Changer l'icône
+                const icon = this.querySelector('i');
+                if (icon) {
+                    icon.className = navLinks.classList.contains('active') 
+                        ? 'fas fa-times' 
+                        : 'fas fa-bars';
+                }
+            });
+        }
+        
+        // Fermer le menu en cliquant sur l'overlay
+        if (navOverlay) {
+            navOverlay.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+                this.classList.remove('active');
+                if (mobileMenuBtn) {
+                    const icon = mobileMenuBtn.querySelector('i');
+                    if (icon) icon.className = 'fas fa-bars';
+                }
+            });
+        }
+        
+        // Fermer le menu en cliquant sur un lien
+        const navLinksItems = document.querySelectorAll('.nav-links a');
+        navLinksItems.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+                if (navOverlay) navOverlay.classList.remove('active');
+                if (mobileMenuBtn) {
+                    const icon = mobileMenuBtn.querySelector('i');
+                    if (icon) icon.className = 'fas fa-bars';
+                }
+            });
+        });
+        
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Observer les éléments avec la classe fade-in
+        const fadeElements = document.querySelectorAll('.fade-in');
+        fadeElements.forEach(el => observer.observe(el));
+        
+        // Header scroll effect
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+                header.style.padding = '0.5rem 0';
+            } else {
+                header.style.boxShadow = '0 2px 6px rgba(0, 0, 0, 0.05)';
+                header.style.padding = '0.75rem 0';
+            }
+        });
+        
+        // Optimisation des images pour mobile
+        const images = document.querySelectorAll('img');
+        images.forEach(img => {
+            // Ajouter lazy loading
+            img.loading = 'lazy';
+            
+            // Prévenir le téléchargement d'images trop grandes sur mobile
+            if (window.innerWidth < 768) {
+                const src = img.src;
+                if (src.includes('?w=')) {
+                    // Si l'URL a déjà un paramètre de largeur
+                    img.src = src.replace(/\?w=\d+/, '?w=800');
+                }
+            }
+        });
+    });
+    
+    // Détecter le changement d'orientation
+    window.addEventListener('orientationchange', function() {
+        // Recalculer les hauteurs si nécessaire
+        setTimeout(() => {
+            window.scrollTo(0, 0);
+        }, 100);
+    });
+</script>
+</body>
+</html>

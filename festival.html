@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="festivals.pageTitle">Festivals à visiter | Dalal Sénégal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="biblio.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+             <div class="next-btn">
+  <a href="decouverte.html" class="btn-back">
+    <span class="btn-back-text" data-i18n="common.backButton">Retour</span>
+    <svg class="btn-back-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+  </a>
+</div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-lieux">
+        <div class="hero-content">
+            <h1 data-i18n="festivals.heroTitle">Explorez les Festivals du Sénégal</h1>
+            <p data-i18n="festivals.heroSubtitle">Ne manquez aucun événement culturel, musical ou gastronomique</p>
+            <div class="hero-search">
+                <input type="text" 
+                       placeholder="Rechercher un festival..." 
+                       id="searchInput"
+                       data-i18n-placeholder="festivals.searchPlaceholder">
+                <button class="btn btn-primary" id="searchButton">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="lieux-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="festivals.sectionTitle">Nos Festivals & Événements</h2>
+                    <p class="results-count" id="festivalCount" data-i18n="festivals.availableCount">0 festivals disponibles</p>
+                </div>
+
+                <div class="lieux-grid" id="festivalsGrid">
+                    <!-- Cartes injectées par JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+       <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-i18n="footer.aboutTitle">Dalal Pro</h3>
+                    <p data-i18n="footer.aboutDescription">Votre partenaire de confiance pour découvrir les richesses du Sénégal. Logement, transport et excursions sur mesure.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+           
+                
+                <div class="footer-column">
+                    <h3 data-i18n="footer.contactTitle">Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dalalpro.sn</li>
+                        <li><i class="fas fa-phone"></i> +221 33 123 45 67</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2023 Dalal Pro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Script JS -->
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBcjjuX3qK1yN-Z-kp7uWmC5sUsetoMTFo",
+    authDomain: "studio-6360464294-56d02.firebaseapp.com",
+    projectId: "studio-6360464294-56d02",
+    storageBucket: "studio-6360464294-56d02.appspot.com",
+    messagingSenderId: "528522157907",
+    appId: "1:528522157907:web:320c884bbf85e3bf09cba6"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const festivalsGrid = document.getElementById('festivalsGrid');
+
+function generateStars(rating) {
+    let stars = '';
+    for (let i = 1; i <= 5; i++) {
+        if (i <= rating) stars += '<i class="fas fa-star"></i>';
+        else if (i - 0.5 <= rating) stars += '<i class="fas fa-star-half-alt"></i>';
+        else stars += '<i class="far fa-star"></i>';
+    }
+    return stars;
+}
+
+function displayFestivals(festivals) {
+    festivalsGrid.innerHTML = '';
+    festivals.forEach(festival => {
+        const card = document.createElement('div');
+        card.className = 'lieu-card'; // même style que lieux
+        card.innerHTML = `
+            <div class="card-image">
+                <img src="${festival.photos?.[0] || 'https://via.placeholder.com/400x250/065f42/ffffff?text=Festival'}" alt="${festival.nom}" loading="lazy">
+            </div>
+            <div class="card-content">
+                <h3 class="lieu-name">${festival.nom}</h3>
+                <div class="card-footer">
+                    <div class="rating">
+                        ${generateStars(festival.note || 4.5)}
+                        <span class="rating-text">${festival.note || 4.5}</span>
+                    </div>
+                    <button class="btn btn-primary view-btn" data-i18n="festivals.viewButton">
+                        Voir <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+
+        // Ajouter l'événement pour rediriger vers la page description avec l'ID
+        const viewBtn = card.querySelector('.view-btn');
+        viewBtn.addEventListener('click', () => {
+            window.location.href = `description.html?id=${festival.id}`;
+        });
+
+        festivalsGrid.appendChild(card);
+    });
+
+    const countEl = document.getElementById('festivalCount');
+    if (countEl) countEl.textContent = `${festivals.length} festivals disponibles`;
+}
+
+async function getFestivals() {
+    try {
+        const snapshot = await getDocs(collection(db, "festivals"));
+        const festivals = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        displayFestivals(festivals);
+    } catch (error) {
+        console.error("Erreur lors de la récupération des festivals:", error);
+        festivalsGrid.innerHTML = `<div class="error-message"><i class="fas fa-exclamation-triangle"></i><h3>Erreur de chargement</h3><p>Impossible de charger les festivals. Veuillez réessayer.</p></div>`;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', getFestivals);
+</script>
+<script src="dalalpro-translate.js"></script>
+<script src="global.js"></script>
+</body>
+</html>

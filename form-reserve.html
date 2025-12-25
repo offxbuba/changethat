@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Réservation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .form-container {
+            background-color: white;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background-color: #065f45;
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .header h2 {
+            text-align: center;
+            font-size: 24px;
+            margin-top: 10px;
+        }
+        
+        .form-content {
+            padding: 30px;
+        }
+        
+        fieldset {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        legend {
+            font-weight: bold;
+            color: #065f45;
+            padding: 0 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #065f45;
+        }
+        
+        .submit-btn {
+            background-color: #065f45;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #054d38;
+        }
+        
+        @media (max-width: 600px) {
+            .form-content {
+                padding: 20px;
+            }
+            
+            fieldset {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+ 
+    
+    <div class="form-container">
+        <div class="header">
+            <button class="back-btn" onclick="history.back()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2>Formulaire de Réservation</h2>
+        </div>
+        
+        <div class="form-content">
+            <form id="formReservation">
+                <!-- Identité du locataire -->
+                <fieldset>
+                    <legend>Identité du locataire</legend>
+                    
+                    <div class="form-group">
+                        <label for="fullname">Nom et prénom :</label>
+                        <input type="text" id="fullname" name="fullname" required placeholder="Ex : Moussa Sarr">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Numéro de téléphone :</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+221 77 123 45 67">
+                    </div>
+                </fieldset>
+                
+                <!-- Informations sur la réservation -->
+                <fieldset>
+                    <legend>Informations sur la réservation</legend>
+                    
+                    <div class="form-group">
+                        <label for="checkin">Date d'arrivée :</label>
+                        <input type="date" id="checkin" name="checkin" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="checkout">Date de départ :</label>
+                        <input type="date" id="checkout" name="checkout" required>
+                    </div>
+                    
+                    
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="guests">Nombre de personnes :</label>
+                        <input type="number" id="guests" name="guests" min="1" required>
+                    </div>
+                </fieldset>
+                
+                <button type="submit" class="submit-btn">Passer au paiement</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

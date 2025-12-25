@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentification - Dalal Sénégal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="identif.css">
+  
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-wrapper">
+            <!-- Section Authentification (à gauche sur desktop, seule sur mobile) -->
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h1>Bienvenue</h1>
+                    <div class="nav-auth">
+                        <button class="nav-link active" data-tab="login">Connexion</button>
+                        <button class="nav-link" data-tab="signup">Inscription</button>
+                    </div>
+                </div>
+                <div>
+                    <button id="backBtn">← Retour</button>
+
+<script>
+  document.getElementById("backBtn").addEventListener("click", function () {
+    history.back();
+  });
+</script>
+                </div>
+                <div class="auth-main">
+                    <!-- Section Connexion -->
+                    <div id="login" class="auth-section active">
+                        <h2>Connectez-vous à votre compte</h2>
+                        
+                        <button class="btn-google">
+                            <span class="google-icon"></span>
+                            Continuer avec Google
+                        </button>
+                        
+                        <div class="divider">
+                            <span>ou</span>
+                        </div>
+                        
+                        <form class="auth-form" id="loginForm">
+                            <div class="form-group">
+                                <input type="email" id="login-email" placeholder="Adresse email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <div class="password-field">
+                                    <input type="password" id="login-password" placeholder="Mot de passe" required>
+                                    <button type="button" class="toggle-password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary">
+                                Se connecter
+                            </button>
+                        </form>
+                        
+                        <div class="auth-links">
+                            <button class="link-btn" data-tab="forgot-password">
+                                Mot de passe oublié ?
+                            </button>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">
+                                Pas encore de compte ? <button class="link-btn" data-tab="signup">S'inscrire</button>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Inscription -->
+                    <div id="signup" class="auth-section">
+                        <h2>Créez votre compte</h2>
+                        
+                        <button class="btn-google">
+                            <span class="google-icon"></span>
+                            S'inscrire avec Google
+                        </button>
+                        
+                        <div class="divider">
+                            <span>ou</span>
+                        </div>
+                        
+                        <form class="auth-form" id="signupForm">
+                            <div class="form-group">
+                                <input type="text" id="signup-name" placeholder="Nom complet" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="email" id="signup-email" placeholder="Adresse email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="tel" id="signup-phone" placeholder="Téléphone" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <div class="password-field">
+                                    <input type="password" id="signup-password" placeholder="Mot de passe" required>
+                                    <button type="button" class="toggle-password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <div class="password-field">
+                                    <input type="password" id="signup-confirm-password" placeholder="Confirmer le mot de passe" required>
+                                    <button type="button" class="toggle-password">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="terms-checkbox">
+                                <input type="checkbox" id="terms" required>
+                                <label for="terms">
+                                    J'accepte les <a href="#">Conditions Générales</a> et la <a href="#">Politique de Confidentialité</a>
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary">
+                                S'inscrire
+                            </button>
+                        </form>
+                        
+                        <div class="auth-links">
+                            <p style="color: var(--text-light); font-size: 0.9rem;">
+                                Déjà un compte ? <button class="link-btn" data-tab="login">Se connecter</button>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Mot de passe oublié -->
+                    <div id="forgot-password" class="auth-section">
+                        <h2>Réinitialiser le mot de passe</h2>
+                        
+                        <div id="forgot-password">
+                            <p>Entrez votre adresse email pour recevoir un lien de réinitialisation de mot de passe.</p>
+                            
+                            <form class="auth-form" id="resetForm">
+                                <div class="form-group">
+                                    <input type="email" id="reset-email" placeholder="Adresse email" required>
+                                </div>
+                                
+                                <button type="submit" class="btn-primary">
+                                    Envoyer le lien
+                                </button>
+                            </form>
+                            
+                            <div class="auth-links">
+                                <button class="link-btn" data-tab="login">
+                                    Retour à la connexion
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section Informations (à droite sur desktop, masquée sur mobile) -->
+            <div class="auth-info">
+                <div class="logo">
+                    <div class="logo-icon">Dsn</div>
+                    <div class="logo-text">Dalal Senegal</div>
+                </div>
+                
+                <h1 class="welcome-title">Bienvenue sur Villa Sénégal</h1>
+                <p class="welcome-subtitle">Réservez votre hébergement de rêve au Sénégal. Des villas exclusives, des services premium et une expérience inoubliable.</p>
+                
+                <ul class="features-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Réservation sécurisée et garantie</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Plus de 200 propriétés vérifiées</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Assistance client 24h/24</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Meilleur prix garanti</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Paiement sécurisé</span>
+                    </li>
+                </ul>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">"Une expérience exceptionnelle ! La villa était magnifique et le service impeccable. Je recommande vivement Villa Sénégal pour vos vacances."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AS</div>
+                        <span>Amadou Sow, Dakar</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+ <script src="identif.js"></script>
+</body>
+</html>

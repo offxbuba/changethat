@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="description.pageTitle">Description - Dalal Sénégal</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="descrip.css">
+</head>
+
+
+<body>
+
+<header>
+    <div class="header-container">
+        <a href="index.html" class="logo">
+            <img src="logodalal.jpg" alt="Logo Dalal Sénégal" data-i18n-alt="header.logoAlt">
+         
+        </a>
+        
+        <nav class="desktop-nav">
+            <a href="logement.html" data-i18n="header.nav.logement">Logement</a>
+            <a href="transport.html" data-i18n="header.nav.transport">Transport</a>
+            <a href="decouverte.html" data-i18n="header.nav.decouverte">Découverte</a>
+            <a href="creecompte.html" data-i18n="header.auth.signup">S'inscrire</a>
+            <a href="plus.html" data-i18n="header.nav.plus">Plus</a>
+        </nav>
+        
+        <button class="menu-toggle" aria-label="Ouvrir le menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+<!-- Navigation Mobile -->
+<nav class="mobile-nav">
+    <button class="close-menu" aria-label="Fermer le menu">
+        <i class="fas fa-times"></i>
+    </button>
+    <ul>
+        <li><a href="logement.html" data-i18n="header.nav.logement">Logement</a></li>
+        <li><a href="transport.html" data-i18n="header.nav.transport">Transport</a></li>
+        <li><a href="decouverte.html" data-i18n="header.nav.decouverte">Découverte</a></li>
+        <li><a href="creecompte.html" data-i18n="header.auth.signup">S'inscrire</a></li>
+        <li><a href="plus.html" data-i18n="header.nav.plus">Plus</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <a href="javascript:history.back()" class="back-btn" data-i18n="description.backButton">
+        <i class="fas fa-arrow-left"></i> Retour à la liste
+    </a>
+
+    <div class="detail-section">
+        <div class="detail-image-container">
+            <img id="detailImage" src="" alt="" class="detail-image">
+            <div class="detail-overlay">
+                <h1 id="detailTitle">Titre</h1>
+                <span id="detailType" class="detail-type"></span>
+            </div>
+        </div>
+
+        <div class="detail-content">
+            <div class="action-buttons"> 
+
+    <a href="paiement.html" class="btn btn-primary btn-large visit-btn" data-i18n="description.reserveButton"> 
+                    Reserver maintenant </a>
+
+         <button class="btn btn-outline" data-i18n="description.shareButton">
+                    <i class="fas fa-share-alt"></i>
+                    Partager
+                </button>
+              
+                <button class="btn btn-outline" data-i18n="description.addToFavoritesButton">
+                    <i class="far fa-heart"></i>
+                    Ajouter aux favoris
+                </button>
+             
+            </div>
+
+            <div class="gallery-section" id="gallerySection" style="display: none;">
+                <h3 class="section-title" data-i18n="description.galleryTitle">Galerie Photos</h3>
+                <div class="gallery-grid" id="galleryGrid"></div>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title" data-i18n="description.descriptionTitle">Description</h3>
+                <p id="detailDescription" class="detail-description"></p>
+            </div>
+
+            <div class="content-section">
+                <h3 class="section-title" data-i18n="description.detailsTitle">Informations détaillées</h3>
+                <div class="detail-info" id="detailInfo"></div>
+            </div>
+
+            <div class="map-section">
+                <h3 class="section-title" data-i18n="description.locationTitle">Localisation</h3>
+                <div class="map-container">
+                    <iframe id="locationMap" width="100%" height="300" frameborder="0" style="border:0;" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <div class="reviews-section">
+                <h3 class="section-title" data-i18n="description.reviewsTitle">Avis clients</h3>
+                <div class="reviews-grid" id="reviewsGrid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal galerie -->
+<div class="modal" id="galleryModal">
+    <button class="close-modal">&times;</button>
+    <img class="modal-content" id="modalImage" src="" alt="">
+</div>
+
+  <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-i18n="footer.aboutTitle">Dalal Pro</h3>
+                    <p data-i18n="footer.aboutDescription">Votre partenaire de confiance pour découvrir les richesses du Sénégal. Logement, transport et excursions sur mesure.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="footer.servicesTitle">Nos Services</h3>
+                    <ul>
+                        <li><a href="logement.html" data-i18n="footer.serviceFurnishedHousing">Logement meublé</a></li>
+                        <li><a href="transport.html" data-i18n="footer.serviceCarRental">Location voiture</a></li>
+                        <li><a href="decouverte.html" data-i18n="footer.serviceExcursions">Excursions</a></li>
+                        <li><a href="lieux.html" data-i18n="footer.serviceCustomTours">Circuits sur mesure</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="footer.contactTitle">Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dalalpro.sn</li>
+                        <li><i class="fas fa-phone"></i> +221 33 123 45 67</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2023 Dalal Pro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+<!-- ========================== -->
+<!-- FIREBASE SCRIPTS OBLIGATOIRES -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+<script>
+  // Configuration Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyBcjjuX3qK1yN-Z-kp7uWmC5sUsetoMTFo",
+    authDomain: "studio-6360464294-56d02.firebaseapp.com",
+    projectId: "studio-6360464294-56d02",
+    storageBucket: "studio-6360464294-56d02.appspot.com",
+    messagingSenderId: "528522157907",
+    appId: "1:528522157907:web:320c884bbf85e3bf09cba6"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  // Récupérer l'ID depuis l'URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const id = urlParams.get("id");
+  console.log("ID reçu :", id);
+
+  if (id) {
+    verifierCollection(id);
+  } else {
+    console.error("Aucun ID trouvé dans l'URL.");
+  }
+
+  // Vérifier la collection où se trouve l'ID
+  async function verifierCollection(id) {
+    const collections = [
+      { name: "immobiliers", type: "logement" },
+      { name: "vehicules", type: "transport" },
+      { name: "restaurants", type: "restaurant" },
+      { name: "lieux", type: "lieu" },
+      { name: "festivals", type: "festival" }
+    ];
+
+    try {
+      for (const col of collections) {
+        const docSnap = await db.collection(col.name).doc(id).get();
+        if (docSnap.exists) {
+          afficherDetails(docSnap.data(), col.type);
+          return;
+        }
+      }
+      console.error("Aucun document trouvé pour cet ID.");
+    } catch (error) {
+      console.error("Erreur Firestore :", error);
+    }
+  }
+
+  // Afficher les détails
+  function afficherDetails(data, type) {
+    console.log("Données trouvées :", data, "Type :", type);
+
+    const titleEl = document.getElementById("detailTitle");
+    if(titleEl) titleEl.textContent = data.nom || data.titre || "Sans titre";
+
+    const descEl = document.getElementById("detailDescription");
+    if(descEl) descEl.textContent = data.description || "";
+
+    const imgEl = document.getElementById("detailImage");
+    if(imgEl) imgEl.src = data.photos?.[0] || "/image/default.jpg";
+
+    const infoDiv = document.getElementById("detailInfo");
+    if(infoDiv) {
+      switch(type) {
+        case "logement":
+          infoDiv.innerHTML = `
+            <p><strong>Chambres :</strong> ${data.chambres || 0}</p>
+            <p><strong>Salles de bain :</strong> ${data.salleBain || 0}</p>
+            <p><strong>Surface :</strong> ${data.surface || "N/A"} m²</p>
+            <p><strong>Prix :</strong> ${Number(data.prix || 0).toLocaleString()} FCFA / jour</p>
+          `;
+          const detailTypeEl = document.getElementById("detailType");
+          if(detailTypeEl) detailTypeEl.textContent = data.typeBien || "";
+          break;
+
+        case "transport":
+          infoDiv.innerHTML = `
+            <p><strong>Capacité :</strong> ${data.capacite || "N/A"}</p>
+            <p><strong>Carburant :</strong> ${data.carburant || "N/A"}</p>
+            <p><strong>Boîte :</strong> ${data.boite || "N/A"}</p>
+            <p><strong>Prix :</strong> ${Number(data.prix || 0).toLocaleString()} FCFA / jour</p>
+          `;
+          const detailCategorieEl = document.getElementById("detailCategorie");
+          if(detailCategorieEl) detailCategorieEl.textContent = data.categorie || "";
+          break;
+
+        case "restaurant":
+        case "lieu":
+        case "festival":
+          infoDiv.innerHTML = `
+            <p><strong>Nom :</strong> ${data.nom || "N/A"}</p>
+            <p><strong>Adresse :</strong> ${data.adresse || data.localisation || "N/A"}</p>
+            <p><strong>Note :</strong> ${data.note || "N/A"}</p>
+            ${data.prix ? `<p><strong>Prix :</strong> ${Number(data.prix).toLocaleString()} FCFA</p>` : ""}
+          `;
+          break;
+      }
+    }
+
+    // Gestion du bouton "Réserver maintenant"
+    const reserveBtn = document.querySelector(".visit-btn");
+    if(reserveBtn) {
+      if(type === "restaurant" || type === "lieu" || type === "festival") {
+        reserveBtn.style.display = "none"; // cacher
+      } else {
+        reserveBtn.style.display = "inline-flex"; // montrer pour logement et transport
+      }
+    }
+
+    // Galerie
+    const gallerySection = document.getElementById("gallerySection");
+    const galleryGrid = document.getElementById("galleryGrid");
+    if (gallerySection && galleryGrid && data.photos && data.photos.length > 1) {
+      gallerySection.style.display = "block";
+      galleryGrid.innerHTML = "";
+      data.photos.forEach((photo, index) => {
+        if(index === 0) return;
+        const img = document.createElement("img");
+        img.src = photo;
+        img.alt = `Photo ${index+1}`;
+        img.className = "gallery-item";
+        img.addEventListener("click", () => {
+          const modalImg = document.getElementById("modalImage");
+          const galleryModal = document.getElementById("galleryModal");
+          if(modalImg && galleryModal){
+            modalImg.src = photo;
+            galleryModal.style.display = "block";
+          }
+        });
+        galleryGrid.appendChild(img);
+      });
+    }
+
+    // Carte Google Maps
+    const mapEl = document.getElementById("locationMap");
+    if(mapEl && data.map) mapEl.src = data.map;
+  }
+
+  // Fermeture modal
+  const closeModalBtn = document.querySelector(".close-modal");
+  if(closeModalBtn){
+    closeModalBtn.addEventListener("click", () => {
+      const galleryModal = document.getElementById("galleryModal");
+      if(galleryModal) galleryModal.style.display = "none";
+    });
+  }
+</script>
+
+
+<script src="global.js"></script>
+
+</body>
+</html>

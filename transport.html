@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="transport.pageTitle">Transports Disponibles - Dalal Pro</title>
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js" defer></script>
+    
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body class="page-transport">
+    <!-- Bouton retour -->
+     <div class="container">
+    <a href="index.html" class="btn-back">
+        <svg class="btn-back-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        <span class="btn-back-text" data-i18n="common.backButton">Retour</span>
+    </a>
+</div>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+        <div class="container">
+            <header class="section-header">
+                <h1 class="section-title" data-i18n="transport.mainTitle">Nos véhicules disponibles</h1>
+                <p class="section-subtitle" data-i18n="transport.subtitle">Choisissez le véhicule adapté à vos déplacements au Sénégal</p>
+            </header>
+
+            <!-- Filtres (optionnel, à ajouter si nécessaire) -->
+            <div class="filters-container" hidden>
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all" data-i18n="filters.all">Tous</button>
+                    <button class="filter-btn" data-filter="voiture" data-i18n="filters.cars">Voitures</button>
+                    <button class="filter-btn" data-filter="4x4" data-i18n="filters.suv">4x4</button>
+                    <button class="filter-btn" data-filter="minibus" data-i18n="filters.minibus">Minibus</button>
+                    <button class="filter-btn" data-filter="moto" data-i18n="filters.motorbikes">Motos</button>
+                </div>
+            </div>
+
+            <!-- Conteneur des transports -->
+            <div id="transports-container" class="transports-grid" aria-live="polite">
+                <!-- Transports chargés dynamiquement depuis Firestore -->
+                <div class="loading-state">
+                    <div class="spinner" aria-hidden="true"></div>
+                    <p class="loading-text" data-i18n="transport.loading">Chargement des véhicules...</p>
+                </div>
+            </div>
+
+            <!-- État vide -->
+            <div id="no-results" class="no-results" hidden>
+                <i class="fas fa-car no-results-icon" aria-hidden="true"></i>
+                <h2 class="no-results-title" data-i18n="transport.noResultsTitle">Aucun véhicule disponible</h2>
+                <p class="no-results-text" data-i18n="transport.noResultsText">Nous n'avons pas de véhicules correspondant à vos critères pour le moment.</p>
+                <a href="index.html" class="btn btn-primary" data-i18n="transport.backToHome">Retour à l'accueil</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright" data-i18n="footer.copyright">&copy; 2025 Dalal Sénégal. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts optimisés -->
+    <script src="principal2.js"></script>
+    <script src="global.js"></script>
+    <script src="dalalpro-translate.js"></script>
+
+</body>
+</html>

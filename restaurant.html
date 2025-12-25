@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="restaurants.pageTitle">Restaurants du Sénégal | Dalal Sénégal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="biblio.css">
+    <link rel="stylesheet" href="/code/Principal/style.css">
+
+ <style>
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* Cartes restaurants */
+.restaurant-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-5px);
+}
+
+.card-image img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Cacher les infos détaillées */
+.restaurant-details, .card-badge {
+    display: none;
+}
+
+.card-content {
+    padding: 15px;
+}
+
+.restaurant-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.rating {
+    color: #f6d238;
+    font-size: 1rem;
+}
+
+.rating-text {
+    margin-left: 5px;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Boutons verts pour "Voir détails" */
+.btn-primary {
+    background-color: #065f42;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #218838;
+}
+
+/* Grid restaurants */
+.restaurants-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(1, 1fr); /* Mobile par défaut */
+}
+
+/* Tablette (≥600px) : 2 par ligne */
+@media (min-width: 600px) {
+    .restaurants-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop (≥992px) : 3 par ligne */
+@media (min-width: 992px) {
+    .restaurants-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Load more */
+.load-more-container {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid #065f42;
+    color: #065f42;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: #065f42;
+    color: #fff;
+}
+</style>
+
+</head>
+<body>
+    <!-- Header existant -->
+    <header>
+      <div class="next-btn">
+  <a href="decouverte.html" class="btn-back">
+    <span class="btn-back-text" data-i18n="common.backButton">Retour</span>
+    <svg class="btn-back-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+  </a>
+</div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-restaurant">
+        <div class="hero-content">
+            <h1 data-i18n="restaurants.heroTitle">Découvrez la Gastronomie Sénégalaise</h1>
+            <p data-i18n="restaurants.heroSubtitle">Des saveurs authentiques et des expériences culinaires inoubliables</p>
+            <div class="hero-search">
+                <input type="text" 
+                       placeholder="Rechercher un restaurant, une spécialité..." 
+                       id="searchInput"
+                       data-i18n-placeholder="restaurants.searchPlaceholder">
+                <button class="btn btn-primary" id="searchButton">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Restaurants Grid -->
+        <section class="restaurants-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-i18n="restaurants.recommendedTitle">Nos Restaurants Recommandés</h2>
+                    <p class="results-count" id="restaurantCount" data-i18n="restaurants.availableCount">12 restaurants disponibles</p>
+                </div>
+                
+                <div class="restaurants-grid" id="restaurantsGrid">
+                    <!-- Les cartes seront injectées ici par JavaScript -->
+                </div>
+
+                <!-- Load More -->
+                <div class="load-more-container">
+                    <button class="btn btn-outline" id="loadMore" data-i18n="restaurants.loadMoreButton">
+                        <i class="fas fa-plus"></i> Charger plus de restaurants
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+ 
+        <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-i18n="footer.aboutTitle">Dalal Pro</h3>
+                    <p data-i18n="footer.aboutDescription">Votre partenaire de confiance pour découvrir les richesses du Sénégal. Logement, transport et excursions sur mesure.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="footer.servicesTitle">Nos Services</h3>
+                    <ul>
+                        <li><a href="logement.html" data-i18n="footer.serviceFurnishedHousing">Logement meublé</a></li>
+                        <li><a href="transport.html" data-i18n="footer.serviceCarRental">Location voiture</a></li>
+                        <li><a href="decouverte.html" data-i18n="footer.serviceExcursions">Excursions</a></li>
+                        <li><a href="lieux.html" data-i18n="footer.serviceCustomTours">Circuits sur mesure</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="footer.contactTitle">Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@dalalpro.sn</li>
+                        <li><i class="fas fa-phone"></i> +221 33 123 45 67</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2023 Dalal Pro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+    
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+import { getStorage } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-storage.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBcjjuX3qK1yN-Z-kp7uWmC5sUsetoMTFo",
+    authDomain: "studio-6360464294-56d02.firebaseapp.com",
+    projectId: "studio-6360464294-56d02",
+    storageBucket: "studio-6360464294-56d02.appspot.com",
+    messagingSenderId: "528522157907",
+    appId: "1:528522157907:web:320c884bbf85e3bf09cba6"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+const restaurantsGrid = document.getElementById('restaurantsGrid');
+
+function generateStars(rating) {
+    let stars = '';
+    for (let i = 1; i <= 5; i++) {
+        if (i <= rating) stars += '<i class="fas fa-star"></i>';
+        else if (i - 0.5 <= rating) stars += '<i class="fas fa-star-half-alt"></i>';
+        else stars += '<i class="far fa-star"></i>';
+    }
+    return stars;
+}
+
+function displayRestaurants(restaurants) {
+    restaurantsGrid.innerHTML = '';
+    restaurants.forEach(restaurant => {
+        const card = document.createElement('div');
+        card.className = 'restaurant-card';
+        card.innerHTML = `
+            <div class="card-image">
+                <img src="${restaurant.photos?.[0] || 'https://via.placeholder.com/400x250/065f42/ffffff?text=Restaurant'}" alt="${restaurant.nom}" loading="lazy">
+                <div class="card-badge">${restaurant.prix || ''}</div>
+            </div>
+            <div class="card-content">
+                <h3 class="restaurant-name">${restaurant.nom}</h3>
+                <div class="card-footer">
+                    <div class="rating">
+                        ${generateStars(restaurant.note || 4.5)}
+                        <span class="rating-text">${restaurant.note || 4.5}</span>
+                    </div>
+                    <button class="btn btn-primary view-btn" data-i18n="restaurants.viewDetailsButton">
+                        Voir 
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        `;
+        // Ajouter l'événement pour rediriger vers la page description avec l'ID
+        const viewBtn = card.querySelector('.view-btn');
+        viewBtn.addEventListener('click', () => {
+            window.location.href = `description.html?id=${restaurant.id}`;
+        });
+
+        restaurantsGrid.appendChild(card);
+    });
+}
+
+async function getRestaurants() {
+    try {
+        const snapshot = await getDocs(collection(db, "restaurants"));
+        const restaurants = snapshot.docs.map(doc => ({ 
+            id: doc.id, 
+            ...doc.data() 
+        }));
+        displayRestaurants(restaurants);
+        const countEl = document.getElementById('restaurantCount');
+        if (countEl) countEl.textContent = `${restaurants.length} restaurants disponibles`;
+    } catch (error) {
+        console.error("Erreur lors de la récupération des restaurants:", error);
+        restaurantsGrid.innerHTML = `<div class="error-message"><i class="fas fa-exclamation-triangle"></i><h3>Erreur de chargement</h3><p>Impossible de charger les restaurants. Veuillez réessayer.</p></div>`;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    getRestaurants();
+});
+</script>
+<script src="dalalpro-translate.js"></script>
+<script src="global.js"></script>
+
+</body>
+</html>

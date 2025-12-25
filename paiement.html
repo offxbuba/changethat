@@ -1,0 +1,342 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="payment.pageTitle">Mode de Paiement - Dalal Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Raleway:wght@800;900&display=swap" rel="stylesheet">
+
+<style>
+/* ===== VARIABLES DE COULEURS ===== */
+:root {
+    --vert-principal: #065f45;
+    --jaune-principal: #E1C85C;
+    --vert-clair: #d1fae5;
+    --blanc: #ffffff;
+    --gris-clair: #f8f9fa;
+    --gris-border: #e5e7eb;
+    --shadow-light: rgba(0, 0, 0, 0.05);
+    --shadow-medium: rgba(0, 0, 0, 0.1);
+}
+
+/* ===== RESET ET TYPOGRAPHIE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--gris-clair);
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ===== TITRES ===== */
+.special-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ===== CONTENEUR PRINCIPAL ===== */
+.payment-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* ===== BOUTON RETOUR ===== */
+.btn-retour {
+    background: var(--gris-clair);
+    color: var(--vert-principal);
+    padding: 12px 20px;
+    border: 2px solid var(--vert-principal);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.btn-retour:hover {
+    background: var(--vert-principal);
+    color: var(--jaune-principal);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow-medium);
+}
+
+/* ===== TITRE PAGE ===== */
+.page-title {
+    text-align: center;
+    color: var(--vert-principal);
+    margin-bottom: 40px;
+    font-size: 2.5rem;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.page-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 4px;
+    background: var(--jaune-principal);
+    border-radius: 2px;
+}
+
+/* ===== SECTION GALERIE ===== */
+.payment-section {
+    background: var(--blanc);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px var(--shadow-light);
+    margin-bottom: 30px;
+    transition: all 0.3s ease;
+}
+
+.payment-subtitle {
+    color: var(--vert-principal);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--gris-border);
+}
+
+/* ===== GRILLE CARTES ===== */
+.payment-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+/* ===== CARTE INDIVIDUELLE ===== */
+.payment-card {
+    background: var(--blanc);
+    border: 2px solid var(--gris-border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 12px var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.payment-card:hover {
+    border-color: var(--vert-principal);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--shadow-medium);
+}
+
+.payment-card.active {
+    border-color: var(--jaune-principal);
+    background: var(--vert-clair);
+}
+
+/* ===== ICONES ===== */
+.payment-icon {
+    margin-bottom: 15px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.payment-icon img {
+    max-height: 100%;
+    max-width: 80px;
+    object-fit: contain;
+}
+
+.payment-name {
+    font-weight: 600;
+    color: var(--vert-principal);
+    font-size: 1rem;
+}
+
+/* ===== COULEURS LOGOS ===== */
+.mastercard { color: #eb001b; }
+.paypal { color: #003087; }
+.visa { color: #1a1f71; }
+
+/* ===== BOUTON RESERVER ===== */
+.btn-reserver {
+    background: var(--jaune-principal);
+    color: var(--vert-principal);
+    padding: 18px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'Raleway', sans-serif;
+    box-shadow: 0 4px 20px rgba(225, 200, 92, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-reserver:hover {
+    background: #d4b44c;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.btn-reserver:active {
+    transform: translateY(-1px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .payment-container { padding: 25px 15px; }
+    .payment-section { padding: 30px; }
+    .page-title { font-size: 2rem; }
+    .payment-cards { gap: 15px; }
+    .payment-card { padding: 18px; height: 130px; }
+    .payment-icon { height: 45px; }
+    .payment-icon img { max-width: 70px; }
+}
+
+@media (max-width: 480px) {
+    .payment-container { padding: 20px 10px; }
+    .payment-section { padding: 20px; }
+    .page-title { font-size: 1.8rem; }
+    .payment-cards { grid-template-columns: 1fr; gap: 12px; }
+    .payment-card { padding: 15px; height: 120px; }
+    .payment-icon { height: 40px; }
+    .payment-icon img { max-width: 60px; }
+    .btn-reserver { font-size: 1rem; padding: 14px 15px; }
+    .btn-retour { font-size: 0.85rem; padding: 8px 12px; }
+}
+</style>
+</head>
+<body>
+    <div class="payment-container">
+        <!-- Bouton Retour -->
+        <!-- Bouton Retour -->
+        <a href="javascript:void(0);" class="btn-retour" onclick="history.back()">
+            <i class="fas fa-arrow-left"></i>
+            <span data-i18n="payment.backButton">Retour</span>
+        </a>
+        
+        <h1 class="page-title special-title" data-i18n="payment.mainTitle">Mode de Paiement</h1>
+        
+        <div class="payment-section">
+            <h2 class="payment-subtitle" data-i18n="payment.mobileMoneySection">Mobile money</h2>
+            <div class="payment-cards">
+                <div class="payment-card" data-method="wave">
+                    <div class="payment-icon">
+                        <img src="wave.jpeg" alt="Wave" data-i18n-alt="payment.methods.waveAlt">
+                    </div>
+                    <div class="payment-name" data-i18n="payment.methods.wave">Wave</div>
+                </div>
+                
+                <div class="payment-card" data-method="orange-money">
+                    <div class="payment-icon">
+                        <img src="orangemoney.jpeg" alt="Orange Money" data-i18n-alt="payment.methods.orangeMoneyAlt">
+                    </div>
+                    <div class="payment-name" data-i18n="payment.methods.orangeMoney">Orange Money</div>
+                </div>
+                
+                <div class="payment-card" data-method="mtn">
+                    <div class="payment-icon">
+                        <img src="mtn.jpeg" alt="MTN" data-i18n-alt="payment.methods.mtnAlt">
+                    </div>
+                    <div class="payment-name" data-i18n="payment.methods.mtn">MTN</div>
+                </div>
+            </div>
+            
+            <h2 class="payment-subtitle" data-i18n="payment.bankCardSection">Carte bancaire</h2>
+            <div class="payment-cards">
+                <div class="payment-card" data-method="mastercard">
+                    <div class="payment-icon">
+                        <i class="fab fa-cc-mastercard mastercard"></i>
+                    </div>
+                    <div class="payment-name" data-i18n="payment.methods.mastercard">Mastercard</div>
+                </div>
+                
+                <div class="payment-card" data-method="paypal">
+                    <div class="payment-icon">
+                        <i class="fab fa-cc-paypal paypal"></i>
+                    </div>
+                    <div class="payment-name" data-i18n="payment.methods.paypal">PayPal</div>
+                </div>
+                
+                <div class="payment-card" data-method="visa">
+                    <div class="payment-icon">
+                        <i class="fab fa-cc-visa visa"></i>
+                    </div>
+                    <div class="payment-name" data-i18n="payment.methods.visa">Visa</div>
+                </div>
+            </div>
+            
+            <button class="btn-reserver" data-i18n="payment.bookNowButton">
+                <i class="fas fa-check-circle"></i>
+                Réserver maintenant
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Gestion de la sélection des méthodes de paiement
+        document.addEventListener('DOMContentLoaded', function() {
+            const paymentCards = document.querySelectorAll('.payment-card');
+            let selectedMethod = null;
+            
+            paymentCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Retirer la classe active de toutes les cartes
+                    paymentCards.forEach(c => c.classList.remove('active'));
+                    
+                    // Ajouter la classe active à la carte cliquée
+                    this.classList.add('active');
+                    
+                    // Stocker la méthode sélectionnée
+                    selectedMethod = this.getAttribute('data-method');
+                    
+                    console.log('Méthode de paiement sélectionnée:', selectedMethod);
+                });
+            });
+            
+            // Gestion du bouton Réserver
+            document.querySelector('.btn-reserver').addEventListener('click', function() {
+                if (selectedMethod) {
+                    alert(`Paiement sélectionné: ${selectedMethod.toUpperCase()}\n\nVotre réservation a été confirmée !`);
+                    // Ici, vous redirigeriez vers le processus de paiement réel
+                } else {
+                    alert('Veuillez sélectionner un mode de paiement.');
+                }
+            });
+        });
+    </script>
+    
+    <script src="dalalpro-translate.js"></script>
+    <script src="global.js"></script>
+
+
+</body>
+</html>

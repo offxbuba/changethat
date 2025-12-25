@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="home.pageTitle">Dalal Pro - Découvrez le Sénégal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container container">
+            <a href="index.html" class="logo">
+                <img src="logodalal.jpg" 
+                     alt="Logo Dalal Pro - Retour à l'accueil" 
+                     width="120" 
+                     height="40"
+                     data-i18n-alt="header.logoAlt">
+            </a>
+            
+            <nav class="desktop-nav" aria-label="Navigation principale">
+                <a href="logement.html" class="nav-link" data-i18n="header.nav.logement">Logement</a>
+                <a href="transport.html" class="nav-link" data-i18n="header.nav.transport">Transport</a>
+                <a href="decouverte.html" class="nav-link active" data-i18n="header.nav.decouverte">Découverte</a>
+                <a href="plus.html" class="nav-link" data-i18n="header.nav.plus">Plus</a>
+                
+                <div class="auth-buttons">
+                    <a href="identification.html" class="btn btn-login" data-i18n="header.auth.login">Connexion</a>
+                    <a href="/identification.html" class="btn btn-signup" data-i18n="header.auth.signup">S'inscrire</a>
+                </div>
+            </nav>
+            
+            <a href="identification.html" class="mobile-login" aria-label="Connexion">
+                <i class="fas fa-circle-user" aria-hidden="true"></i>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Menu navigation mobile" aria-expanded="false">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation Mobile -->
+    <nav class="mobile-nav" aria-label="Navigation mobile" hidden>
+        <button class="close-menu" aria-label="Fermer le menu">
+            <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+        <ul class="mobile-nav-list">
+            <li><a href="logement.html" class="mobile-nav-link" data-i18n="header.nav.logement">Logement</a></li>
+            <li><a href="transport.html" class="mobile-nav-link" data-i18n="header.nav.transport">Transport</a></li>
+            <li><a href="decouverte.html" class="mobile-nav-link active" data-i18n="header.nav.decouverte">Découverte</a></li>
+            <li><a href="plus.html" class="mobile-nav-link" data-i18n="header.nav.plus">Plus</a></li>
+            <li><a href="identification.html" class="mobile-nav-link" data-i18n="header.auth.login">Connexion</a></li>
+            <li><a href="identification.html" class="mobile-nav-link" data-i18n="header.auth.signup">S'inscrire</a></li>
+        </ul>
+    </nav>
+
+    <!-- Overlay pour menu mobile -->
+    <div class="mobile-overlay" aria-hidden="true"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" data-i18n="home.hero.title">Bienvenue au Sénégal</h1>
+                <p class="hero-subtitle" data-i18n="home.hero.subtitle">Découvrez nos services complets pour un séjour inoubliable</p>
+                <div class="hero-badges">
+                    <span class="badge" data-i18n="home.hero.badges.accommodation"><i class="fas fa-hotel" aria-hidden="true"></i> Logement</span>
+                    <span class="badge" data-i18n="home.hero.badges.transport"><i class="fas fa-bus" aria-hidden="true"></i> Transport</span>
+                    <span class="badge" data-i18n="home.hero.badges.excursion"><i class="fas fa-route" aria-hidden="true"></i> Excursion</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overlay de bienvenue -->
+    <div id="welcomeOverlay" class="welcome-overlay" hidden>
+        <div class="welcome-modal">
+            <button id="closeWelcome" class="close-modal" aria-label="Fermer">×</button>
+            <h2 id="welcomeTitle" data-i18n="home.welcome.title">Bonjour 👋</h2>
+            <p id="welcomeText" data-i18n="home.welcome.text">Bienvenue dans la Dalal Family</p>
+            <a href="index.html" class="btn btn-primary" data-i18n="home.welcome.goHomeButton">Aller vers l'accueil</a>
+            <button id="closeWelcome2" class="btn btn-secondary" data-i18n="home.welcome.closeButton">Fermer</button>
+        </div>
+    </div>
+
+    <!-- Section Logement -->
+    <section id="logement" class="services-section">
+        <div class="container">
+            <header class="section-header">
+                <h2 class="section-title" data-i18n="home.accommodation.title">Nos services de logement</h2>
+                <p class="section-subtitle" data-i18n="home.accommodation.subtitle">Nous vous proposons une gamme complète d'hébergements pour rendre votre séjour au Sénégal inoubliable</p>
+            </header>
+            
+            <div class="services-grid">
+                <!-- Service Hôtels -->
+                <article class="service-card">
+                    <img src="LOGE1.jpg" 
+                         alt="Hôtels de charme au Sénégal avec piscine et services premium" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.accommodation.hotels.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.accommodation.hotels.title">Hôtels de Charme</h3>
+                        <p class="service-description" data-i18n="home.accommodation.hotels.description">Découvrez notre sélection d'hôtels 3 à 5 étoiles offrant tout le confort moderne dans des cadres authentiques.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.hotels.features.airConditioned">Chambres climatisées</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.hotels.features.pool">Piscine et spa</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.hotels.features.restaurant">Restaurants gastronomiques</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.hotels.features.service">Service 24h/24</span></li>
+                        </ul>
+                        <a href="logement.html" class="btn service-btn" data-i18n="home.accommodation.hotels.button">Voir nos hôtels</a>
+                    </div>
+                </article>
+                
+                <!-- Service Maisons d'hôtes -->
+                <article class="service-card">
+                    <img src="LOGE2.jpg" 
+                         alt="Maison d'hôtes traditionnelle sénégalaise avec cour intérieure" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.accommodation.guestHouses.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.accommodation.guestHouses.title">Maisons d'Hôtes</h3>
+                        <p class="service-description" data-i18n="home.accommodation.guestHouses.description">Vivez une expérience authentique dans des maisons d'hôtes traditionnelles au cœur des communautés locales.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.guestHouses.features.family">Ambiance familiale</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.guestHouses.features.localCuisine">Cuisine locale</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.guestHouses.features.cultural">Rencontres culturelles</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.guestHouses.features.picturesque">Cadres pittoresques</span></li>
+                        </ul>
+                        <a href="logement.html" class="btn service-btn" data-i18n="home.accommodation.guestHouses.button">Découvrir nos maisons</a>
+                    </div>
+                </article>
+                
+                <!-- Service Studios -->
+                <article class="service-card">
+                    <img src="IMG-20251209-WA0015.jpg" 
+                         alt="Studio moderne et luxueux avec équipements haut de gamme" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.accommodation.studios.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.accommodation.studios.title">Studio de luxe</h3>
+                        <p class="service-description" data-i18n="home.accommodation.studios.description">Profitez d'un studio moderne, élégant et parfaitement équipé pour un confort haut de gamme.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.studios.features.design">Design moderne et raffiné</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.studios.features.equipment">Équipements premium</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.studios.features.comfort">Confort optimal</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.accommodation.studios.features.location">Emplacement privilégié</span></li>
+                        </ul>
+                        <a href="logement.html" class="btn service-btn" data-i18n="home.accommodation.studios.button">Explorer nos studios</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Transport -->
+    <section id="transport" class="services-section">
+        <div class="container">
+            <header class="section-header">
+                <h2 class="section-title" data-i18n="home.transport.title">Nos services transport</h2>
+                <p class="section-subtitle" data-i18n="home.transport.subtitle">Nous mettons à votre disposition différents moyens de transport adaptés à vos besoins et à votre budget</p>
+            </header>
+            
+            <div class="services-grid">
+                <!-- Service Voiture avec chauffeur -->
+                <article class="service-card">
+                    <img src="AUTO6.jpg" 
+                         alt="Voiture avec chauffeur professionnel" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.transport.chauffeur.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.transport.chauffeur.title">Voiture avec Chauffeur</h3>
+                        <p class="service-description" data-i18n="home.transport.chauffeur.description">Profitez d'un transport confortable et sécurisé avec nos chauffeurs expérimentés et connaisseurs de la région.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.chauffeur.features.airConditioned">Véhicules climatisés</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.chauffeur.features.drivers">Chauffeurs francophones</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.chauffeur.features.flexibility">Flexibilité horaire</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.chauffeur.features.doorToDoor">Service porte-à-porte</span></li>
+                        </ul>
+                        <a href="transport.html" class="btn service-btn" data-i18n="home.transport.chauffeur.button">Réserver un chauffeur</a>
+                    </div>
+                </article>
+                
+                <!-- Service Location de véhicules -->
+                <article class="service-card">
+                    <img src="mercedes.jpeg" 
+                         alt="Location de véhicule 4x4 pour exploration" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.transport.rental.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.transport.rental.title">Location de Véhicules</h3>
+                        <p class="service-description" data-i18n="home.transport.rental.description">Louez le véhicule qui correspond à vos besoins, de la petite citadine au 4x4 pour l'aventure.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.rental.features.choice">Large choix de véhicules</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.rental.features.insurance">Assurance complète incluse</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.rental.features.delivery">Livraison possible</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.rental.features.assistance">Assistance 24h/24</span></li>
+                        </ul>
+                        <a href="transport.html" class="btn service-btn" data-i18n="home.transport.rental.button">Louer un véhicule</a>
+                    </div>
+                </article>
+                
+                <!-- Service Transferts aéroport -->
+                <article class="service-card">
+                    <img src="MINIBUS.jpeg" 
+                         alt="Transfert aéroport avec minibus confortable" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.transport.transfers.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.transport.transfers.title">Transferts Aéroport</h3>
+                        <p class="service-description" data-i18n="home.transport.transfers.description">Démarrez votre séjour en toute sérénité avec notre service de transfert depuis l'aéroport.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.transfers.features.welcome">Accueil avec panneau</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.transfers.features.noWait">Pas d'attente</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.transfers.features.luggage">Assistance bagages</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.transport.transfers.features.service">Service 24h/24</span></li>
+                        </ul>
+                        <a href="transport.html" class="btn service-btn" data-i18n="home.transport.transfers.button">Réserver un transfert</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Découverte -->
+    <section id="decouverte" class="services-section">
+        <div class="container">
+            <header class="section-header">
+                <h2 class="section-title" data-i18n="home.discovery.title">Nos services découverte</h2>
+                <p class="section-subtitle" data-i18n="home.discovery.subtitle">Partez à la découverte des merveilles du Sénégal avec nos excursions guidées et personnalisables</p>
+            </header>
+            
+            <div class="services-grid">
+                <!-- Service Visites culturelles -->
+                <article class="service-card">
+                    <img src="Ile de Gorée_ Gorée Island.jpeg" 
+                         alt="Monument de la Renaissance africaine à Dakar" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.discovery.cultural.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.discovery.cultural.title">Visites Culturelles</h3>
+                        <p class="service-description" data-i18n="home.discovery.cultural.description">Plongez au cœur de la culture sénégalaise avec nos visites de sites historiques et rencontres authentiques.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.cultural.features.unesco">Sites classés UNESCO</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.cultural.features.museums">Musées et monuments</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.cultural.features.meetings">Rencontres locales</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.cultural.features.guides">Guides spécialisés</span></li>
+                        </ul>
+                        <a href="decouverte.html"  class="btn service-btn" data-i18n="home.discovery.cultural.button">Découvrir la culture</a>
+                    </div>
+                </article>
+                
+                <!-- Service Excursions nature -->
+                <article class="service-card">
+                    <img src="delta Saloum, Senegal, Africa.jpeg" 
+                         alt="Plage de Saly au Sénégal" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.discovery.nature.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.discovery.nature.title">Excursions Nature</h3>
+                        <p class="service-description" data-i18n="home.discovery.nature.description">Explorez les parcs nationaux, réserves et paysages naturels exceptionnels du Sénégal.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.nature.features.parks">Parcs nationaux</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.nature.features.wildlife">Observation faune</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.nature.features.hiking">Randonnées guidées</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.nature.features.ecotourism">Écotourisme</span></li>
+                        </ul>
+                        <a href="decouverte.html" class="btn service-btn" data-i18n="home.discovery.nature.button">Explorer la nature</a>
+                    </div>
+                </article>
+                
+                <!-- Service Circuits sur mesure -->
+                <article class="service-card">
+                    <img src="Lac Rose, Senegal.jpg" 
+                         alt="Lac Rose au Sénégal" 
+                         class="service-img" 
+                         width="400" 
+                         height="250"
+                         data-i18n-alt="home.discovery.custom.alt">
+                    <div class="service-content">
+                        <h3 class="service-title" data-i18n="home.discovery.custom.title">Circuits sur Mesure</h3>
+                        <p class="service-description" data-i18n="home.discovery.custom.description">Créez l'itinéraire parfait selon vos envies avec l'aide de nos experts locaux.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.custom.features.customization">Personnalisation totale</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.custom.features.experts">Experts locaux</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.custom.features.budget">Budget adapté</span></li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i> <span data-i18n="home.discovery.custom.features.logistics">Logistique complète</span></li>
+                        </ul>
+                        <a href="decouverte.html" class="btn service-btn" data-i18n="home.discovery.custom.button">Créer mon circuit</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 class="footer-title" data-i18n="footer.aboutTitle">Dalal Pro</h3>
+                    <p class="footer-description" data-i18n="footer.aboutDescription">Votre partenaire de confiance pour découvrir les richesses du Sénégal. Logement, transport et excursions sur mesure.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="Suivez-nous sur Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                        <a href="#" class="social-link" aria-label="Suivez-nous sur Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="#" class="social-link" aria-label="Suivez-nous sur Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                        <a href="#" class="social-link" aria-label="Abonnez-vous à notre chaîne YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-title" data-i18n="footer.servicesTitle">Nos Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="logement.html" data-i18n="footer.serviceFurnishedHousing">Logement meublé</a></li>
+                        <li><a href="transport.html" data-i18n="footer.serviceCarRental">Location voiture</a></li>
+                        <li><a href="decouverte.html" data-i18n="footer.serviceExcursions">Excursions</a></li>
+                        <li><a href="lieux.html" data-i18n="footer.serviceCustomTours">Circuits sur mesure</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 class="footer-title" data-i18n="footer.contactTitle">Contact</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-envelope" aria-hidden="true"></i> info@dalalpro.sn</li>
+                        <li><i class="fas fa-phone" aria-hidden="true"></i> +221 33 123 45 67</li>
+                        <li><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Dakar, Sénégal</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright" data-i18n="footer.copyright">&copy; 2023 Dalal Pro. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts optimisés -->
+    <script src="principal2.js"></script>
+    <script src="/global.js"></script>
+    <script src="dalalpro-translate.js"></script>
+
+</body>
+</html>
